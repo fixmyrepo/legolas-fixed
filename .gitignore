@@ -35,3 +35,5 @@ mprofile_*
 # Vim swap files
 *.swp
 *.swo
+
+.env

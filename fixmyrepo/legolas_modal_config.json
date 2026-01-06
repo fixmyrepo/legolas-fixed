@@ -1,0 +1,208 @@
+{
+  "prediction_cmd": "python test/legolas.py {input_files} -b {batch_size} -atype {interested_atypes} -t {topology} -o {output}",
+  "conda_env_name": "legolas",
+  "inputs": [
+    {
+      "name": "input_files",
+      "flag": "",
+      "description": "Path to input file(s), could be a PDB or netcdf trajectory file",
+      "extension": ".pdb,.pdbH,.nc",
+      "required": true,
+      "remote_path": "/root/input.pdb",
+      "input_type": "file",
+      "default": null,
+      "is_output": false
+    },
+    {
+      "name": "topology",
+      "flag": "-t",
+      "description": "Path to topology file (required for trajectory files)",
+      "extension": ".parm7",
+      "required": false,
+      "remote_path": "/root/topology.parm7",
+      "input_type": "file",
+      "default": null,
+      "is_output": false
+    },
+    {
+      "name": "batch_size",
+      "flag": "-b",
+      "description": "Batch size for processing frames (adjust based on GPU memory)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": 10,
+      "is_output": false
+    },
+    {
+      "name": "interested_atypes",
+      "flag": "-atype",
+      "description": "Atom types to predict for, separated by comma (e.g., H,HA,CA,CB,C,N)",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": "H,CA,CB,C,N,HA",
+      "is_output": false
+    },
+    {
+      "name": "output",
+      "flag": "-o",
+      "description": "Output file format: csv, parquet, pdbcs, or all",
+      "extension": "",
+      "required": false,
+      "remote_path": "",
+      "input_type": "value",
+      "default": "all",
+      "is_output": false
+    }
+  ],
+  "outputs": [
+    {
+      "name": "csv_output",
+      "description": "CSV file with predicted chemical shifts and standard deviations",
+      "extension": ".csv",
+      "remote_path": "/root/*_cs.csv",
+      "enable_flag": "",
+      "output_type": "file"
+    },
+    {
+      "name": "parquet_output",
+      "description": "Parquet file with predicted chemical shifts and standard deviations",
+      "extension": ".parquet",
+      "remote_path": "/root/*_cs.parquet",
+      "enable_flag": "",
+      "output_type": "file"
+    },
+    {
+      "name": "pdbcs_output",
+      "description": "PDB file with chemical shifts in B-factor column (only for PDB inputs)",
+      "extension": ".pdb",
+      "remote_path": "/root/*_cs.pdb",
+      "enable_flag": "",
+      "output_type": "file"
+    }
+  ],
+  "checkpoint_url": null,
+  "checkpoint_names": [
+    "ens_model_1_C.pt",
+    "ens_model_1_CA.pt",
+    "ens_model_1_CB.pt",
+    "ens_model_1_H.pt",
+    "ens_model_1_HA.pt",
+    "ens_model_1_N.pt",
+    "ens_model_2_C.pt",
+    "ens_model_2_CA.pt",
+    "ens_model_2_CB.pt",
+    "ens_model_2_H.pt",
+    "ens_model_2_HA.pt",
+    "ens_model_2_N.pt",
+    "ens_model_3_C.pt",
+    "ens_model_3_CA.pt",
+    "ens_model_3_CB.pt",
+    "ens_model_3_H.pt",
+    "ens_model_3_HA.pt",
+    "ens_model_3_N.pt",
+    "ens_model_4_C.pt",
+    "ens_model_4_CA.pt",
+    "ens_model_4_CB.pt",
+    "ens_model_4_H.pt",
+    "ens_model_4_HA.pt",
+    "ens_model_4_N.pt",
+    "ens_model_5_C.pt",
+    "ens_model_5_CA.pt",
+    "ens_model_5_CB.pt",
+    "ens_model_5_H.pt",
+    "ens_model_5_HA.pt",
+    "ens_model_5_N.pt"
+  ],
+  "default_checkpoint": null,
+  "example_inputs": {
+    "input_files": "test/data/A001_1KF3A.pdbH",
+    "batch_size": 10,
+    "interested_atypes": "H,CA,CB,C,N,HA",
+    "output": "all"
+  },
+  "sync_patterns": [
+    "**/*.py",
+    "*.yaml",
+    "*.toml",
+    "test/data/**/*",
+    "test/ens_models/**/*"
+  ],
+  "setup_method": "conda_env_yaml",
+  "docker_image": null,
+  "docker_working_dir": null,
+  "conda_packages": [
+    "python=3.11",
+    "pip",
+    "numpy",
+    "nvidia::cuda-toolkit=12.9",
+    "gxx_linux-64=12.2",
+    "gcc_linux-64=12.2",
+    "biopython=1.85",
+    "pandas=2.2.3",
+    "mdtraj=1.10.1",
+    "pyarrow=20.0.0"
+  ],
+  "pip_packages": [],
+  "conda_channels": "nvidia conda-forge",
+  "conda_protected": [
+    "torch",
+    "numpy"
+  ],
+  "foundation_packages": [
+    "torch==2.8.*"
+  ],
+  "stable_packages": [
+    "torchani>=2.7",
+    "biopython==1.85",
+    "pandas==2.2.3",
+    "mdtraj==1.10.1",
+    "pyarrow==20.0.0"
+  ],
+  "runtime_packages": [],
+  "gpu_required": true,
+  "gpu_type": "T4",
+  "setup_script": null,
+  "environment_file": "legolas_env.yaml",
+  "repo_install_cmd": null,
+  "checkpoint_download_cmd": null,
+  "special_pip_commands": [
+    "pip install --index-url https://download.pytorch.org/whl/cu129 --extra-index-url https://pypi.python.org/simple torch==2.8.*",
+    "pip install torchani>=2.7"
+  ],
+  "redirect_repo": null,
+  "script_path": null,
+  "execution_strategy": "```\nSTRATEGY: LEGOLAS\n\nSUMMARY: PyTorch-based protein chemical shift predictor from PDB structures\n\nSETUP FLOW:\n1. Clone repository - git clone https://github.com/roitberg-group/legolas.git && cd legolas\n2. Create conda environment - conda env create -f legolas_env.yaml\n3. Activate environment - conda activate legolas\n4. (Optional) Build TorchANI extensions - ani build-extensions\n\nENV ACTIVATION: conda activate legolas\n\nPREDICTION PATTERN: python legolas.py <COORDINATES_FILE(S)> [-b BATCH_SIZE] [-atype REQUESTED_ATYPES] [-t TOPOLOGY] [-o OUTPUT_FILETYPE]\n\nSPECIAL CONSIDERATIONS:\n- TorchANI compiled extensions are optional but improve efficiency\n- Supports both single PDB files and MD trajectory files (.nc with .parm7 topology)\n- Output formats: csv, parquet, pdbcs (PDB only), or all\n- Default predicts all atom types (HA, H, CA, CB, C, N) unless specified with -atype\n- Uses ensemble of 5 models for predictions with confidence via standard deviation\n- GPU-capable but also runs on CPU\n\nWORKING DIR: repo root (legolas/)\n\nGITHUB DEPENDENCIES:\nNone explicitly required from source (uses conda-packaged torchani)\n```",
+  "_haiku_review": {
+    "review": "Review parsing failed after retry: 1 validation error for AnalysisReviewResult\n  Invalid JSON: EOF while parsing a string at line 24 column 135 [type=json_invalid, input_value='{\\n  \"review\": \"Analysis...ause silent failures on', input_type=str]\n    For further information visit https://errors.pydantic.dev/2.12/v/json_invalid",
+    "has_crucial_fixes": null,
+    "fixes": [],
+    "cost_usd": 0.0077269999999999995
+  },
+  "_fallbacks": {
+    "fallbacks_used": [
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_fallback_info": {
+    "fallbacks_used": [
+      "fields_defaulted"
+    ],
+    "warnings": [
+      "fields_defaulted: These fields were not found by analysis and defaulted: script_path"
+    ]
+  },
+  "_validation": {
+    "errors": [],
+    "warnings": [
+      "example_inputs.input_files: File exists but not covered by sync_patterns: test/data/A001_1KF3A.pdbH"
+    ],
+    "auto_fixed": true
+  }
+}
